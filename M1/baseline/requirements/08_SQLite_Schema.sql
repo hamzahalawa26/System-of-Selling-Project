@@ -1,0 +1,12 @@
+-- System of Selling 11.7 schema only; no user records
+PRAGMA foreign_keys=ON;
+CREATE TABLE discount_codes(code TEXT PRIMARY KEY COLLATE NOCASE,percent_bps INTEGER NOT NULL CHECK(percent_bps BETWEEN 500 AND 10000),active INTEGER NOT NULL DEFAULT 0 CHECK(active IN (0,1)),updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime')));
+CREATE TABLE invoice_items(id INTEGER PRIMARY KEY AUTOINCREMENT,invoice_id INTEGER NOT NULL,product_id INTEGER,name TEXT NOT NULL,price REAL NOT NULL,cost_price REAL NOT NULL DEFAULT 0,qty INTEGER NOT NULL,FOREIGN KEY(invoice_id) REFERENCES invoices(id) ON DELETE CASCADE);
+CREATE TABLE invoices(id INTEGER PRIMARY KEY AUTOINCREMENT,invoice_no TEXT NOT NULL,date TEXT NOT NULL,customer TEXT DEFAULT '',customer_phone TEXT DEFAULT '',seller_key TEXT DEFAULT '',seller_name TEXT DEFAULT '',subtotal REAL DEFAULT 0,discount_amount REAL DEFAULT 0,tax REAL DEFAULT 0,grand_total REAL DEFAULT 0,pay_method TEXT DEFAULT 'cash',paid_amount REAL DEFAULT 0,change_amount REAL DEFAULT 0,remaining_debt REAL DEFAULT 0,manual INTEGER DEFAULT 0,note TEXT DEFAULT '', order_no TEXT NOT NULL DEFAULT '', shift_id INTEGER NOT NULL DEFAULT 0, sale_status TEXT NOT NULL DEFAULT 'completed', discount_code TEXT NOT NULL DEFAULT '', discount_percent_bps INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE products(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,price REAL NOT NULL DEFAULT 0,wholesale_price REAL NOT NULL DEFAULT 0,cost_price REAL NOT NULL DEFAULT 0,stock INTEGER NOT NULL DEFAULT 0,category TEXT DEFAULT '',image BLOB,image_path TEXT DEFAULT '',barcode TEXT DEFAULT '',stock_limited INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT);
+CREATE TABLE shifts(id INTEGER PRIMARY KEY AUTOINCREMENT,user_key TEXT NOT NULL,user_name TEXT NOT NULL,opened_at TEXT NOT NULL,closed_at TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'open',sales_total REAL DEFAULT 0,cost_total REAL DEFAULT 0,profit_total REAL DEFAULT 0,profit_margin REAL DEFAULT 0,cash_total REAL DEFAULT 0,card_total REAL DEFAULT 0,discount_total REAL DEFAULT 0,sales_share REAL DEFAULT 0,order_count INTEGER DEFAULT 0,unit_count INTEGER DEFAULT 0,void_count INTEGER DEFAULT 0);
+CREATE TABLE users(key TEXT PRIMARY KEY,display_name TEXT NOT NULL,password TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'user');
+CREATE INDEX invoice_items_invoice ON invoice_items(invoice_id);
+CREATE INDEX invoice_shift_status ON invoices(shift_id,sale_status);
+CREATE UNIQUE INDEX one_open_shift_per_user ON shifts(user_key) WHERE status='open';

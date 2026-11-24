@@ -1,0 +1,12 @@
+digraph G { graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.6"]; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef6f1",color="#397156"]; edge [fontname="DejaVu Sans",fontsize=10,color="#52685c"];
+main [label="main.cpp
+Windows UI / sale flow"]; db [label="«namespace» DB
+query / execute / backup / restore"]; forecast [label="«namespace» Forecast
+analyze / predict / demo"]; reports [label="«namespace» Reports
+summarize / shifts / voidSale"]; coupons [label="«namespace» Coupons
+save / update / find / erase"]; auth [label="«namespace» Auth
+operation passwords"]; maintenance [label="«namespace» Maintenance
+freshStart"]; media [label="«namespace» Media
+importImage"]; pdf [label="«namespace» Pdf
+Document"]; main -> {db forecast reports coupons auth maintenance media pdf} [style=dashed,label="uses"]; {forecast reports coupons auth maintenance} -> db [style=dashed];
+}

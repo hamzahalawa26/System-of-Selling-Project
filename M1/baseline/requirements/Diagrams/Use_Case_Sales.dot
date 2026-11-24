@@ -1,0 +1,7 @@
+digraph G { graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.6"]; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef6f1",color="#397156"]; edge [fontname="DejaVu Sans",fontsize=10,color="#52685c"];
+rankdir=LR; cashier [shape=plaintext,label="Cashier
+User1 / User2 / User3"]; admin [shape=plaintext,label="Admin1"]; subgraph cluster_system {label="System of Selling - Sales"; color="#397156"; node [shape=ellipse]; select [label="Select or scan product"]; create [label="Create unknown
+barcode product"]; cart [label="Manage cart"]; coupon [label="Apply active coupon"]; sale [label="Complete purchase"]; print [label="Print receipt"]; } cashier -> select [dir=none]; cashier -> cart [dir=none]; cashier -> coupon [dir=none]; cashier -> sale [dir=none]; cashier -> print [dir=none]; admin -> select [dir=none]; admin -> cart [dir=none]; admin -> sale [dir=none]; admin -> print [dir=none]; create -> select [style=dashed,label="«extend»
+[barcode unknown]"]; print -> sale [style=dashed,label="«extend»
+[print requested]"];
+}

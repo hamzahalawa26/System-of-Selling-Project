@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.6"]; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef6f1",color="#397156"]; edge [fontname="DejaVu Sans",fontsize=10,color="#52685c"];
+event [label="Search text changes
+EN_CHANGE"]; timer [label="SetTimer id=2
+180 ms debounce"]; search [label="WM_TIMER id=2
+Filter product view"]; start [label="Application starts"]; dashboard [label="SetTimer id=1
+30000 ms periodic timer"]; condition [shape=diamond,label="Admin dashboard active
+and window enabled?"]; refresh [label="Refresh dashboard"]; skip [label="Skip refresh"]; event -> timer -> search; start -> dashboard -> condition; condition -> refresh [label="yes"]; condition -> skip [label="no"];
+}

@@ -1,0 +1,15 @@
+digraph G { graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.6"]; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef6f1",color="#397156"]; edge [fontname="DejaVu Sans",fontsize=10,color="#52685c"];
+node [shape=box]; s1 [label="1  Cashier → UI
+Choose product / edit cart"]; s2 [label="2  Cashier → UI
+Confirm payment"]; s3 [label="3  UI
+Validate payment / coupon / Admin shift"]; s4 [label="4  UI → SQLite
+BEGIN IMMEDIATE"]; s5 [label="5  UI → SQLite
+Insert invoice and line items
+Guarded tracked-stock update"]; branch [shape=diamond,label="All writes succeed?"]; commit [label="6a  SQLite
+COMMIT"]; rollback [label="6b  SQLite
+ROLLBACK; keep cart; show error"]; backup [label="7  UI → backup
+Save daily SQLite backup
+Failure shows warning; sale stays saved"]; receipt [label="8  UI → receipt
+Offer optional printing
+User: Print / Admin: Print or PDF"]; s1 -> s2 -> s3 -> s4 -> s5 -> branch; branch -> commit [label="yes"]; branch -> rollback [label="no"]; commit -> backup -> receipt;
+}

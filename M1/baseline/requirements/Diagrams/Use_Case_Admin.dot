@@ -1,0 +1,4 @@
+digraph G { graph [rankdir=LR,bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.6"]; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef6f1",color="#397156"]; edge [fontname="DejaVu Sans",fontsize=10,color="#52685c"];
+admin [shape=plaintext,label="Admin1"]; subgraph cluster_system {label="System of Selling - Management"; color="#397156"; node [shape=ellipse]; products [label="Manage products / images"]; coupons [label="Manage discount codes"]; stock [label="Review stock / thresholds"]; reports [label="View reports / forecast"]; shifts [label="Manage Admin shift"]; invoices [label="Review / void invoices
+and record debts"]; backup [label="Save SQLite / CSV"]; restore [label="Restore backup"]; reset [label="Start fresh"]; settings [label="Configure store / passwords"]; } admin -> {products coupons stock reports shifts invoices backup restore reset settings} [dir=none];
+}
